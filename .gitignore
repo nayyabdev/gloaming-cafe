@@ -1,0 +1,6 @@
+# never commit the owner's key
+*key*.json
+*.pem
+.env*
+__pycache__/
+.vercel/

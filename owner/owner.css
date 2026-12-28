@@ -1,0 +1,17 @@
+body { margin: 0; background: #24131f; color: #f1e8d9; font: 17px/1.55 'Alegreya Sans', 'Segoe UI', sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 100px; }
+h1 { font-size: 52px; font-weight: 400; letter-spacing: -.04em; line-height: 1; margin: 0 0 18px; }
+h2, summary { font-size: 28px; font-weight: 400; letter-spacing: -.02em; }
+section, details { border-top: 2px solid; margin-top: 40px; padding-top: 14px; }
+h2 { margin: 0 0 6px; } summary { cursor: pointer; }
+label { display: block; margin: 18px 0 4px; }
+input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 11px 13px; border: 1px solid #7c5a73; background: #1a0d17; color: inherit; }
+textarea { font: 14px/1.5 Consolas, monospace; }
+button { font: 500 17px/1 inherit; font-family: inherit; margin-top: 16px; min-height: 50px; padding: 0 26px; background: #f2c230; color: #1a0d17; border: 0; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.hint { margin: 0 0 6px; font-size: 15px; } li { margin: 8px 0; }
+.order { background: #1a0d17; padding: 20px 22px; margin-top: 20px; }
+.order h3 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+.order dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 14px; margin: 0; }
+.order dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.warn { border-left: 5px solid #f2c230; padding-left: 12px; font-weight: 500; }

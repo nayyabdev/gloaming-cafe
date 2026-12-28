@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gloaming cafe</title>
+<meta name="claude:search" content="Website for The Gloaming, a sample old British fish and chip shop and coffee house in Scotland. Visitors read the menu, build an order that weaves its own tartan, read how a fish supper is made, compare coffees, open old books from a wooden shelf and keep one for their table, and book a table in an encrypted letter. Dark heather, loch and gorse colours with real photographs of Edinburgh and falling rain, dishes that slide in and a sliding photo gallery. Also: chippy, cafe, restaurant landing page.">
+<meta name="description" content="Fish suppers and proper coffee in an old British shop, open till late.">
+<meta name="theme-color" content="#24131f">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header>
+  <a class="name" href="#top">The Gloaming</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#fryer">The fryer</a><a href="#coffee">Coffee</a><a href="#books">Books</a><a href="#visit">Visit</a></nav>
+  <a class="btn small" href="#order">Your order <b id="count">0</b></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="scene" id="scene" src="img/street.webp" width="1920" height="1641" alt="Victoria Street in Edinburgh at dusk, a curve of old stone buildings and painted shops with lit windows" fetchpriority="high">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Come in out of the rain</h1>
+    <p>Haddock fried to order, chips cooked twice, and coffee worth staying for. An old British fish shop, keeping Scottish hours.</p>
+    <p class="acts"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#book">Book a table</a></p>
+  </div>
+</section>
+<canvas class="ribbon" width="800" height="14" aria-hidden="true"></canvas>
+
+<section id="menu" class="band">
+  <h2>Every order weaves a tartan</h2>
+  <p class="lead">Each dish has its own thread. Add what you fancy and the loom works it into the cloth, so no two suppers look the same.</p>
+  <div class="split">
+    <div id="list"></div>
+    <aside id="order" aria-label="Your order">
+      <canvas id="loom" width="200" height="150" role="img" aria-label="A tartan woven from your order"></canvas>
+      <div class="slip">
+        <h3>Your order</h3>
+        <p id="empty">Nothing yet. This is the house cloth: heather, loch and gorse.</p>
+        <ul id="lines"></ul>
+        <p class="total" id="totalRow" hidden><span>Total</span><b id="total"></b></p>
+        <a class="btn" href="#book">Book a table</a>
+      </div>
+    </aside>
+  </div>
+  <p class="note">Sample menu, prices and allergens. Always tell the staff about an allergy before you order.</p>
+</section>
+
+<section id="fryer">
+  <div class="stage">
+    <div class="steps"><h2>From the boat to the paper</h2>
+      <ol>
+        <li><h3>A thick piece of haddock</h3><p>Haddock is the fish most Scottish chippies fry. It is sweeter than cod.</p></li>
+        <li><h3>Cold, loose batter</h3><p>Flour, cold beer and salt, mixed at the last minute so the bubbles survive.</p></li>
+        <li><h3>Into hot dripping</h3><p>The batter sets in seconds and the fish steams inside its own crust.</p></li>
+        <li><h3>Chips, paper, salt and sauce</h3><p>In Edinburgh it is brown sauce let down with vinegar. Ask for vinegar and nobody will mind.</p></li>
+      </ol></div>
+    <img id="fry" src="img/fish.webp" width="1920" height="1272" loading="lazy" alt="Battered fish with thick chips, lemon and parsley on a white plate">
+  </div>
+</section>
+
+<section id="coffee" class="band">
+  <div class="split even">
+    <figure class="pour"><img src="img/pour.webp" width="1100" height="1650" loading="lazy" alt="Milk being poured into a cup of black coffee, with roasted beans scattered around the saucer"></figure>
+    <div><h2>Pick a cup, see what is in it</h2>
+      <div id="cups" role="group" aria-label="Coffees"></div>
+      <p id="cupText" class="lead" aria-live="polite"></p>
+      <div class="mix" id="cup" role="img"><div class="lay foam"><span>Foam</span></div><div class="lay milk"><span>Milk</span></div><div class="lay choc"><span>Chocolate</span></div><div class="lay esp"><span>Espresso</span></div></div>
+      <button class="btn" id="cupAdd" type="button"></button></div>
+  </div>
+</section>
+
+<section id="books" class="band">
+  <h2>Take a book down</h2>
+  <p class="lead">The shelf by the fire is for reading, not for show. Pull one out, and we can leave it on your table.</p>
+  <div class="split even">
+    <div class="case" id="case" role="group" aria-label="Bookshelf"></div>
+    <div class="tome">
+      <div class="page" aria-live="polite"><h3 id="b-title"></h3><p id="b-by"></p><p id="b-text"></p><p id="b-with"></p><button class="btn" id="b-keep" type="button"></button></div>
+      <div class="cover" id="cover" aria-hidden="true"><div class="face"><b id="b-face"></b></div><canvas class="ends" id="ends" width="100" height="130"></canvas></div>
+    </div>
+  </div>
+  <p class="note">Sample titles, until the cafe's own books are listed.</p>
+</section>
+
+<section id="book" class="band">
+  <h2>Book by sealed letter</h2>
+  <p class="lead">Your booking is locked in this browser before it goes anywhere. Only the cafe's private key can open it.</p>
+  <div class="split even">
+    <form id="form" novalidate>
+      <label for="f-name">Name</label><input id="f-name" autocomplete="name" maxlength="80">
+      <label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="30">
+      <div class="three"><div><label for="f-date">Date</label><input id="f-date" type="date"></div><div><label for="f-time">Time</label><select id="f-time"></select></div><div><label for="f-guests">Guests</label><select id="f-guests"></select></div></div>
+      <label for="f-note">Allergies or anything else</label><textarea id="f-note" rows="3" maxlength="400"></textarea>
+      <p id="err" role="alert"></p>
+      <button class="btn" type="submit" id="sealBtn">Seal the letter</button>
+    </form>
+    <div class="post">
+      <div class="env" id="env">
+        <div class="flap"></div>
+        <div class="letter"><p class="hand" id="l-top"></p><p id="l-when"></p><p id="l-food"></p><p id="l-book"></p><p id="l-note"></p></div>
+        <div class="front"></div><canvas id="tie" width="26" height="150"></canvas><div class="shut"></div>
+        <div class="wax" aria-hidden="true">G</div>
+      </div>
+      <div id="after" hidden><p id="status" role="status"></p><p class="cipher" id="cipher"></p><p class="acts"><a class="btn" id="send" target="_blank" rel="noopener noreferrer" hidden>Send on WhatsApp</a><button class="btn line" type="button" id="unseal">Open it as the cafe</button><button class="btn line" type="button" id="again">Write a new letter</button></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="town" class="band">
+  <div class="bar"><h2>The old town outside</h2><div class="arrows"><button class="round" type="button" id="p-prev" aria-label="Previous photo">&#8592;</button><button class="round" type="button" id="p-next" aria-label="Next photo">&#8594;</button><button class="btn line small" type="button" id="p-play">Pause</button></div></div>
+  <div class="photos" id="photos" tabindex="0" role="region" aria-label="Photos of Edinburgh, scroll sideways">
+    <figure class="a"><img src="img/oldcastle.webp" width="1100" height="731" decoding="sync" alt="Victorian photograph of Edinburgh Castle on its rock above the Grassmarket, with carts in the square"><figcaption>The castle over the Grassmarket, in a Victorian photograph</figcaption></figure>
+    <figure class="b"><img src="img/giles.webp" width="1100" height="1650" decoding="sync" alt="The crown spire of St Giles' Cathedral"><figcaption>St Giles&#8217; Cathedral</figcaption></figure>
+    <figure><img src="img/fog.webp" width="1100" height="732" decoding="sync" alt="Tall stone houses on the Grassmarket fading into fog"><figcaption>The Grassmarket in the haar</figcaption></figure>
+    <figure><img src="img/lamp.webp" width="1100" height="812" decoding="sync" alt="An iron lamp on a rubble stone wall beside a sash window"><figcaption>An Old Town lamp</figcaption></figure>
+  </div>
+</section>
+
+<section id="visit" class="band">
+  <div class="split even"><div><h2>The lamp is lit till late</h2><p class="lead">14 Lantern Close, Edinburgh<br>0131 555 0142</p><p>Walk in for a takeaway any time we are open. Tables are held for fifteen minutes. Dogs are welcome by the door.</p><p class="note">Sample address, phone and hours.</p></div>
+  <dl id="hours"></dl></div>
+</section>
+</main>
+<canvas class="ribbon" width="800" height="14" aria-hidden="true"></canvas>
+<footer class="band"><p class="name">The Gloaming</p><p>Gloaming is the Scots word for dusk.</p><p><a href="#menu">Menu</a> <a href="#book">Book a table</a> <a href="#top">Back to top</a></p><details><summary>Photo credits</summary><p>From Wikimedia Commons, cropped and resized. The fish and chips photo is mirrored. Victoria Street is darkened to evening, and the book spines are straightened, retouched and tinted. Edited versions keep the same licence as the original. The photos show the city, not our own building.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Edinburgh_Victora_Street_20211019.jpg">Victoria Street</a> by Daniel Kraft, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg">Fish and chips</a> by Matthias Meckel, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rayonnages_Bibliotheque_Mazarine_Paris_n2.jpg">Old books</a> by Marie-Lan Nguyen, <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.en">CC BY 2.0 FR</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Edinburgh_,_St_Giles%27_Cathedral_-_geograph.org.uk_-_6656568.jpg">St Giles&#8217; Cathedral</a> by Lewis Clarke, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Grassmarket_Edinburgh_in_the_fog.JPG">The Grassmarket in fog</a> by Stephencdickson, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Old_Town_lamp.JPG">Old Town lamp</a> by Kim Traynor, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Grass_Market.jpg">Edinburgh Castle</a> by George Washington Wilson, restored by Adam Cuerden, public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Coffee_with_milk_(563800).jpg">Coffee with milk</a> by shixugang, CC0</li></ul></details></footer>
+<script src="js/config.js"></script><script src="js/menu.js"></script><script src="js/seal.js"></script><script src="js/app.js"></script>
+</body>
+</html>
